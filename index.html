@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pipo's Webseiten</title>
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -84,6 +89,14 @@
         <h3>Datensicherung</h3>
         <p>Sichere alle deine Links (inklusive geschützter Karten) als Datei auf deinem PC oder stelle sie wieder her.</p>
       </div>
+      <!-- START: Export als links.json und Reset-Button ergänzt -->
+      <div class="backup-aktionen">
+        <button type="button" id="backup-export-btn" class="btn-backup-export">⬇ Als links.json speichern</button>
+        <label for="backup-import-input" class="btn-backup-import">⬆ Datei laden</label>
+        <input type="file" id="backup-import-input" accept=".json" style="display: none;">
+        <button type="button" id="backup-sync-json-btn" class="btn-backup-import" title="Stand aus der integrierten links.json neu laden">↻ Standard-JSON laden</button>
+      </div>
+      <!-- ENDE -->
       <div class="backup-aktionen">
         <button type="button" id="backup-export-btn" class="btn-backup-export">⬇ Sicherung herunterladen</button>
         <label for="backup-import-input" class="btn-backup-import">⬆ Sicherung laden</label>

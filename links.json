@@ -1,0 +1,186 @@
+[
+  {
+    "url": "https://lostgamer.io",
+    "titel": "Lostgamer",
+    "beschreibung": "GeoGuesser für Games",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://krillion.io",
+    "titel": "Krillion",
+    "beschreibung": "Seltenste Antwort gewinnt",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://clipsie.app/play/?e=europe",
+    "titel": "Outlier",
+    "beschreibung": "Seltenste Antwort gewinnt",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://shrimply.andromeda-projects.com",
+    "titel": "Shrimply",
+    "beschreibung": "Länder finden",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://loldle.net",
+    "titel": "Loldle",
+    "beschreibung": "LoL Quiz",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://pokedle.net",
+    "titel": "Pokedle",
+    "beschreibung": "Pokemon raten",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://www.mcdle.net/de_de",
+    "titel": "MCdle",
+    "beschreibung": "Minecraft rate Spiel",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://www.nytimes.com/games/wordle/index.html",
+    "titel": "Wordle NYT",
+    "beschreibung": "New York Times Wordle",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://wordle.global/de",
+    "titel": "Wordle",
+    "beschreibung": "Wordle auf Deutsch",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://minellion.io",
+    "titel": "Minellion",
+    "beschreibung": "Krillion mit Minecraft",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://dialed.gg",
+    "titel": "Dialed",
+    "beschreibung": "Farben und mehr",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://www.foodguessr.com",
+    "titel": "FoodGuesser",
+    "beschreibung": "Woher kommt das Gericht?",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://timeguessr.com/de",
+    "titel": "TimeGuesser",
+    "beschreibung": "Jahr und Ort anhand Bilder erraten",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://mydealz.de",
+    "titel": "MyDealz",
+    "beschreibung": "Gute Deals",
+    "bild": "",
+    "kategorie": "Shopping",
+    "versteckt": false
+  },
+  {
+    "url": "https://idealo.de",
+    "titel": "Idealo",
+    "beschreibung": "Vergleichsportal",
+    "bild": "",
+    "kategorie": "Shopping",
+    "versteckt": false
+  },
+  {
+    "url": "https://www.myunidays.com/DE/de-DE/home?rd=true",
+    "titel": "Unidays",
+    "beschreibung": "Studentenrabatt",
+    "bild": "",
+    "kategorie": "Shopping",
+    "versteckt": false
+  },
+  {
+    "url": "https://geizhals.de",
+    "titel": "Geizhals",
+    "beschreibung": "Vergleichsportal",
+    "bild": "",
+    "kategorie": "Shopping",
+    "versteckt": false
+  },
+  {
+    "url": "https://jellyfin.sto4.de",
+    "titel": "Jellyfin",
+    "beschreibung": "Patrick Filme Server",
+    "bild": "",
+    "kategorie": "Unterhaltung",
+    "versteckt": false
+  },
+  {
+    "url": "https://twitch.tv",
+    "titel": "Twitch",
+    "beschreibung": "Streaming Seite",
+    "bild": "",
+    "kategorie": "Unterhaltung",
+    "versteckt": false
+  },
+  {
+    "url": "https://framed.wtf",
+    "titel": "Framed",
+    "beschreibung": "Filme erraten anhand 6 Bilder",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://flagle.io",
+    "titel": "Flagle",
+    "beschreibung": "Flaggen erraten",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://www.gamedle.wtf/?lang=de",
+    "titel": "Gamedle",
+    "beschreibung": "Videospiele erraten",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  },
+  {
+    "url": "https://capybaropolis.andromeda-projects.com",
+    "titel": "Capybaropolis",
+    "beschreibung": "Tiere erraten (Englisch)",
+    "bild": "",
+    "kategorie": "Spiele",
+    "versteckt": false
+  }
+]

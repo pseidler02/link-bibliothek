@@ -9,6 +9,7 @@ const STORAGE_KEYS = {
   EDIT_INDEX: "bearbeiteIndex"
 };
 
+const STANDARD_JSON_DATEI = "links.json";
 const LOGIN_PASSWORT = "1248";
 const STANDARD_BILD = "https://placehold.co/600x400?text=Kein+Bild";
 
@@ -17,6 +18,31 @@ let links = JSON.parse(localStorage.getItem(STORAGE_KEYS.LINKS)) || [];
 
 function speichereLinks() {
   localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(links));
+}
+
+// Lädt die integrierte links.json, wenn noch nichts im Browser gespeichert ist (oder bei erzwungenem Reset)
+async function initialisiereLinksAusJson(erzwingeNeuladen = false) {
+  const hatLokaleDaten = localStorage.getItem(STORAGE_KEYS.LINKS) !== null;
+
+  if (hatLokaleDaten && !erzwingeNeuladen) {
+    return;
+  }
+
+  try {
+    // Cache-Busting (?t=...), damit GitHub Pages immer die aktuellste links.json liefert
+    const antwort = await fetch(`${STANDARD_JSON_DATEI}?t=${Date.now()}`);
+    if (!antwort.ok) {
+      throw new Error(`HTTP-Fehler ${antwort.status}`);
+    }
+
+    const geladeneLinks = await antwort.json();
+    if (Array.isArray(geladeneLinks)) {
+      links = geladeneLinks;
+      speichereLinks();
+    }
+  } catch (fehler) {
+    console.warn("Konnte links.json nicht laden (bei file:// normal, auf GitHub/Live-Server aktiv):", fehler);
+  }
 }
 
 // --- Login-Status (Session) ---
