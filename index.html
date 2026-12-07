@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipo's Webseiten</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="kopfzeile">
+    <div class="kopf-inhalt">
+      <h1 class="seiten-titel">Meine Link-Bibliothek</h1>
+
+      <nav class="navigation">
+        <a href="index.html" class="aktiv">Start</a>
+        <a href="hinzufuegen.html">Link hinzufügen</a>
+        <a href="bibliothek.html">Meine Bibliothek</a>
+        <a href="login.html" class="nav-icon-link" title="Login" aria-label="Login">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Dunkelmodus umschalten" aria-label="Dunkelmodus umschalten">
+          <svg id="theme-icon-mond" class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sonne" class="nav-icon versteckt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="start-dashboard">
+    <!-- Begrüßung & Schnellzugriff -->
+    <section id="start" class="start-hero">
+      <h2>Willkommen zu Pipo's Link-Bibliothek</h2>
+      <p>Hier kannst du interessante Webseiten speichern, mit Bild und Beschreibung übersichtlich anzeigen und jederzeit wiederfinden.</p>
+      <div class="hero-aktionen">
+        <a href="hinzufuegen.html" class="btn-hero-primaer">+ Neuen Link speichern</a>
+        <a href="bibliothek.html" class="btn-hero-sekundaer">Alle Links ansehen</a>
+      </div>
+    </section>
+
+    <!-- Live-Statistiken -->
+    <section class="statistik-bereich" aria-label="Bibliothek-Statistik">
+      <div class="statistik-karte">
+        <span class="statistik-zahl" id="stat-gesamt">0</span>
+        <span class="statistik-label">Gespeicherte Links</span>
+      </div>
+      <div class="statistik-karte">
+        <span class="statistik-zahl" id="stat-kategorien">0</span>
+        <span class="statistik-label">Kategorien</span>
+      </div>
+      <div class="statistik-karte">
+        <span class="statistik-zahl" id="stat-top-kategorie">–</span>
+        <span class="statistik-label">Top-Kategorie</span>
+      </div>
+    </section>
+
+    <!-- Vorschau der 3 neuesten Links -->
+    <section class="neueste-bereich">
+      <div class="bereich-kopf">
+        <h3>Zuletzt hinzugefügt</h3>
+        <a href="bibliothek.html" class="alle-ansehen-link">Alle anzeigen →</a>
+      </div>
+      <div id="neueste-links-liste" class="neueste-grid"></div>
+    </section>
+
+    <!-- Datensicherung (Export & Import) -->
+    <section class="backup-bereich" aria-label="Datensicherung">
+      <div class="backup-info">
+        <h3>Datensicherung</h3>
+        <p>Sichere alle deine Links (inklusive geschützter Karten) als Datei auf deinem PC oder stelle sie wieder her.</p>
+      </div>
+      <div class="backup-aktionen">
+        <button type="button" id="backup-export-btn" class="btn-backup-export">⬇ Sicherung herunterladen</button>
+        <label for="backup-import-input" class="btn-backup-import">⬆ Sicherung laden</label>
+        <input type="file" id="backup-import-input" accept=".json" style="display: none;">
+      </div>
+    </section>
+  </main>
+
+  <footer class="seitenende">
+    <p>&copy; 2026 Pipo. Alle Rechte vorbehalten.</p>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

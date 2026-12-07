@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link hinzufügen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hinzufuegen.css">
+</head>
+
+<body>
+  <header class="kopfzeile">
+    <div class="kopf-inhalt">
+      <h1 class="seiten-titel">Meine Link-Bibliothek</h1>
+
+      <nav class="navigation">
+        <a href="index.html">Start</a>
+        <a href="hinzufuegen.html" class="aktiv">Link hinzufügen</a>
+        <a href="bibliothek.html">Meine Bibliothek</a>
+        <a href="login.html" class="nav-icon-link" title="Login" aria-label="Login">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Dunkelmodus umschalten" aria-label="Dunkelmodus umschalten">
+          <svg id="theme-icon-mond" class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sonne" class="nav-icon versteckt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hinzufuegen-layout">
+      <!-- Linke Seite: Eingabeformular -->
+      <section id="formular" class="formular-karte">
+        <h2>Neuen Link speichern</h2>
+        <p class="untertitel">Füge eine Website mit Bild und Beschreibung hinzu</p>
+
+        <form id="link-form">
+          <div class="feld-gruppe">
+            <label for="url">URL:</label>
+            <input id="url" type="text" placeholder="https://beispiel.de oder beispiel.de" required>
+          </div>
+
+          <div class="feld-gruppe">
+            <label for="titel">Titel:</label>
+            <input id="titel" type="text" placeholder="Titel">
+          </div>
+
+          <div class="feld-gruppe">
+            <label for="beschreibung">Beschreibung:</label>
+            <input id="beschreibung" type="text" placeholder="Kurze Beschreibung">
+          </div>
+
+          <div class="feld-zeile">
+            <div class="feld-gruppe">
+              <label for="bild">Bild-URL:</label>
+              <input id="bild" type="url" placeholder="Bild-URL (optional)">
+            </div>
+
+            <div class="feld-gruppe">
+              <label for="kategorie">Kategorie:</label>
+              <input id="kategorie" type="text" list="kategorie-vorschlaege" placeholder="Kategorie, z. B. Lernen">
+              <datalist id="kategorie-vorschlaege">
+                <option value="Unterhaltung">
+                <option value="Shopping">
+                <option value="Spiele">
+                <option value="Bildung">
+                <option value="Sonstiges">
+              </datalist>
+            </div>
+          </div>
+
+          <label class="checkbox-gruppe">
+            <input id="versteckt" type="checkbox">
+            <span>Nur nach LogIn anzeigen.</span>
+          </label>
+
+          <div class="formular-aktionen">
+            <button type="submit" class="btn-primaer">+ Hinzufügen</button>
+            <button type="reset" class="btn-sekundaer">Zurücksetzen</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Rechte Seite: Live-Vorschau -->
+      <aside class="vorschau-bereich">
+        <h3>Vorschau</h3>
+        <article class="karte" id="vorschau-karte">
+          <img id="vorschau-bild" src="https://placehold.co/600x400?text=Kein+Bild" alt="Vorschau-Bild">
+          <div class="karte-inhalt">
+            <span class="kategorie-badge" id="vorschau-kategorie">Ohne Kategorie</span>
+            <h3 id="vorschau-titel">Titel der Webseite</h3>
+            <p id="vorschau-beschreibung">Hier erscheint deine kurze Beschreibung...</p>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="seitenende">
+    <p>Meine private Link-Bibliothek</p>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
