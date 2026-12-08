@@ -136,14 +136,6 @@
     "versteckt": false
   },
   {
-    "url": "https://jellyfin.sto4.de",
-    "titel": "Jellyfin",
-    "beschreibung": "Patrick Filme Server",
-    "bild": "",
-    "kategorie": "Unterhaltung",
-    "versteckt": false
-  },
-  {
     "url": "https://twitch.tv",
     "titel": "Twitch",
     "beschreibung": "Streaming Seite",
