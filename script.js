@@ -83,7 +83,7 @@ function erstelleKartenElement(link, echterIndex) {
 // ==========================================================================
 // NEU START: App erst starten, nachdem links.json beim Erstaufruf eingelesen wurde
 async function starteApp() {
-  await initialisiereLinksAusJson(false);
+  await ergaenzeLinksAusJson();
 // NEU ENDE
 
   // ------------------------------------------------------------------------
@@ -444,20 +444,6 @@ async function starteApp() {
       reader.readAsText(datei);
     });
   }
-
-  // NEU START: Stand aus der integrierten links.json neu laden
-  if (syncJsonBtn) {
-    syncJsonBtn.addEventListener("click", async () => {
-      const bestaetigt = confirm(
-        "Möchtest du deine lokalen Änderungen verwerfen und wieder den aktuellen Stand aus der integrierten links.json laden?"
-      );
-      if (bestaetigt) {
-        await initialisiereLinksAusJson(true);
-        window.location.reload();
-      }
-    });
-  }
-  // NEU ENDE
 
   // ------------------------------------------------------------------------
   // D) GESCHÜTZTER LOGIN-BEREICH (login.html)

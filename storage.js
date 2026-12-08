@@ -20,28 +20,41 @@ function speichereLinks() {
   localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(links));
 }
 
-// Lädt die integrierte links.json, wenn noch nichts im Browser gespeichert ist (oder bei erzwungenem Reset)
-async function initialisiereLinksAusJson(erzwingeNeuladen = false) {
-  const hatLokaleDaten = localStorage.getItem(STORAGE_KEYS.LINKS) !== null;
-
-  if (hatLokaleDaten && !erzwingeNeuladen) {
-    return;
-  }
-
+// Lädt die integrierte links.json, ergänzt die Links, die noch nicht vorhanden sind, und speichert sie
+async function ergaenzeLinksAusJson() {
   try {
-    // Cache-Busting (?t=...), damit GitHub Pages immer die aktuellste links.json liefert
     const antwort = await fetch(`${STANDARD_JSON_DATEI}?t=${Date.now()}`);
     if (!antwort.ok) {
       throw new Error(`HTTP-Fehler ${antwort.status}`);
     }
 
-    const geladeneLinks = await antwort.json();
-    if (Array.isArray(geladeneLinks)) {
-      links = geladeneLinks;
+    const standardLinks = await antwort.json();
+    if (!Array.isArray(standardLinks)) return;
+
+    // Alle bereits vorhandenen URLs normalisiert sammeln (damit nichts doppelt angelegt wird)
+    const bekannteUrls = new Set(
+      links.map((link) => formatiereUrl(link.url || "").toLowerCase().replace(/\/$/, ""))
+    );
+
+    let wurdeErgaenzt = false;
+
+    standardLinks.forEach((standardLink) => {
+      const normalisierteUrl = formatiereUrl(standardLink.url || "").toLowerCase().replace(/\/$/, "");
+      if (normalisierteUrl && !bekannteUrls.has(normalisierteUrl)) {
+        links.push({
+          ...standardLink,
+          url: formatiereUrl(standardLink.url)
+        });
+        bekannteUrls.add(normalisierteUrl);
+        wurdeErgaenzt = true;
+      }
+    });
+
+    if (wurdeErgaenzt) {
       speichereLinks();
     }
   } catch (fehler) {
-    console.warn("Konnte links.json nicht laden (bei file:// normal, auf GitHub/Live-Server aktiv):", fehler);
+    console.warn("Hinweis: Standard-JSON konnte nicht nachgeladen werden:", fehler.message);
   }
 }
 
