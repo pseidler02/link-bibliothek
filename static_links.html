@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine Link-Bibliothek</title>
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="kopfzeile">
+    <div class="kopf-inhalt">
+      <h1 class="seiten-titel">Meine Link-Bibliothek</h1>
+
+      <nav class="navigation">
+        <a href="index.html">Start</a>
+        <a href="hinzufuegen.html">Link hinzufügen</a>
+        <a href="static_links.html" class="aktiv">Pipo`s Links</a>
+        <a href="bibliothek.html">Meine Bibliothek</a>
+        <a href="login.html" class="nav-icon-link" title="Login" aria-label="Login">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Dunkelmodus umschalten" aria-label="Dunkelmodus umschalten">
+          <svg id="theme-icon-mond" class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sonne" class="nav-icon versteckt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="static-bibliothek" class="bibliothek">
+      <h2>Standard-Links</h2>
+
+      <!-- Suche, Kategorie-Filter & Sortier-Icons -->
+      <div class="filter-leiste">
+        <div class="such-wrapper">
+          <svg class="such-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="static-such-feld" placeholder="Nach Titel, Beschreibung oder URL suchen..." autocomplete="off">
+          <button type="button" id="static-suche-leeren" class="suche-leeren-btn" title="Suche löschen" aria-label="Suche löschen">✕</button>
+        </div>
+
+        <div class="filter-optionen-zeile">
+          <div id="static-kategorie-filter" class="kategorie-buttons"></div>
+
+          <div id="static-sortier-gruppe" class="sortier-gruppe" role="group" aria-label="Sortierung wählen">
+          <button type="button" class="sortier-btn aktiv" data-sort="neueste" title="Neueste zuerst" aria-label="Neueste zuerst">
+            <svg class="sortier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="sortier-btn" data-sort="az" title="Name (A – Z)" aria-label="Name (A – Z)">
+            <svg class="sortier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h7"></path>
+              <path d="M3 12h5"></path>
+              <path d="M3 18h3"></path>
+              <path d="M14 18l3.5-10L21 18"></path>
+              <path d="M15 15h5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+      <!-- Karten-Container -->
+      <div id="static-link-liste"></div>
+    </section>
+  </main>
+
+  <footer class="seitenende">
+    <p>Meine private Link-Bibliothek</p>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

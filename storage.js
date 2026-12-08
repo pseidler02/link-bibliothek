@@ -20,43 +20,27 @@ function speichereLinks() {
   localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(links));
 }
 
-// Lädt die integrierte links.json, ergänzt die Links, die noch nicht vorhanden sind, und speichert sie
-async function ergaenzeLinksAusJson() {
+// START: Lädt die links.json isoliert für static_links.html, ohne localStorage zu verändern
+async function ladeStatischeLinks() {
   try {
     const antwort = await fetch(`${STANDARD_JSON_DATEI}?t=${Date.now()}`);
     if (!antwort.ok) {
       throw new Error(`HTTP-Fehler ${antwort.status}`);
     }
 
-    const standardLinks = await antwort.json();
-    if (!Array.isArray(standardLinks)) return;
+    const daten = await antwort.json();
+    if (!Array.isArray(daten)) return [];
 
-    // Alle bereits vorhandenen URLs normalisiert sammeln (damit nichts doppelt angelegt wird)
-    const bekannteUrls = new Set(
-      links.map((link) => formatiereUrl(link.url || "").toLowerCase().replace(/\/$/, ""))
-    );
-
-    let wurdeErgaenzt = false;
-
-    standardLinks.forEach((standardLink) => {
-      const normalisierteUrl = formatiereUrl(standardLink.url || "").toLowerCase().replace(/\/$/, "");
-      if (normalisierteUrl && !bekannteUrls.has(normalisierteUrl)) {
-        links.push({
-          ...standardLink,
-          url: formatiereUrl(standardLink.url)
-        });
-        bekannteUrls.add(normalisierteUrl);
-        wurdeErgaenzt = true;
-      }
-    });
-
-    if (wurdeErgaenzt) {
-      speichereLinks();
-    }
+    return daten.map((eintrag) => ({
+      ...eintrag,
+      url: formatiereUrl(eintrag.url || "")
+    }));
   } catch (fehler) {
-    console.warn("Hinweis: Standard-JSON konnte nicht nachgeladen werden:", fehler.message);
+    console.warn("Konnte links.json nicht laden:", fehler.message);
+    return [];
   }
 }
+// ENDE
 
 // --- Login-Status (Session) ---
 function istEingeloggt() {

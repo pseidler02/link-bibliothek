@@ -223,6 +223,7 @@ main {
 }
 
 #link-liste,
+#static-link-liste,
 .karten-grid,
 .neueste-grid {
   display: grid;
@@ -383,7 +384,8 @@ main {
 }
 
 #such-feld,
-#login-such-feld {
+#login-such-feld,
+#static-such-feld {
   width: 100%;
   padding: 0.85rem 2.75rem 0.85rem 2.85rem;
   box-sizing: border-box;

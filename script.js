@@ -35,7 +35,7 @@ if (themeToggleBtn) {
 // ==========================================================================
 // 2. GEMEINSAME KARTEN-ERZEUGUNG (Bibliothek & Login-Bereich)
 // ==========================================================================
-function erstelleKartenElement(link, echterIndex) {
+function erstelleKartenElement(link, echterIndex, nurLesen = false) {
   const karte = document.createElement("article");
   karte.className = "karte";
 
@@ -43,27 +43,36 @@ function erstelleKartenElement(link, echterIndex) {
   const bildQuelle = hatEigenesBild ? link.bild : holeWebsiteLogo(link.url);
   const bildKlasse = hatEigenesBild ? "" : "ist-logo";
 
+  let aktionsButtons = "";
   // Geschützte Links erhalten ein zweireihiges Layout mit Kopier-Button für Inkognito-Tabs
-  const aktionsButtons = link.versteckt
-    ? `
-        <div class="karte-aktionen karte-aktionen-login">
-          <div class="aktionen-zeile-oben">
-            <button type="button" class="btn-karte btn-oeffnen" data-aktion="kopieren" data-url="${link.url}">Link kopieren</button>
-            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="btn-karte btn-bearbeiten btn-icon" title="Im normalen Tab öffnen">↗</a>
-          </div>
-          <div class="aktionen-zeile-unten">
-            <button type="button" class="btn-karte btn-bearbeiten" data-aktion="bearbeiten" data-index="${echterIndex}">Bearbeiten</button>
-            <button type="button" class="btn-karte btn-loeschen" data-aktion="loeschen" data-index="${echterIndex}">Löschen</button>
-          </div>
+  if (nurLesen) {
+    aktionsButtons = `
+      <div class="karte-aktionen">
+        <a href="${link.url}" target="_blank" rel="noopener" class="btn-karte btn-oeffnen">Öffnen</a>
+      </div>
+    `;
+  } else if (link.versteckt) {
+    aktionsButtons = `
+      <div class="karte-aktionen karte-aktionen-login">
+        <div class="aktionen-zeile-oben">
+          <button type="button" class="btn-karte btn-oeffnen" data-aktion="kopieren" data-url="${link.url}">Link kopieren</button>
+          <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="btn-karte btn-bearbeiten btn-icon" title="Im normalen Tab öffnen">↗</a>
         </div>
-      `
-    : `
-        <div class="karte-aktionen">
-          <a href="${link.url}" target="_blank" rel="noopener" class="btn-karte btn-oeffnen">Öffnen</a>
+        <div class="aktionen-zeile-unten">
           <button type="button" class="btn-karte btn-bearbeiten" data-aktion="bearbeiten" data-index="${echterIndex}">Bearbeiten</button>
           <button type="button" class="btn-karte btn-loeschen" data-aktion="loeschen" data-index="${echterIndex}">Löschen</button>
         </div>
-      `;
+      </div>
+    `;
+  } else {
+    aktionsButtons = `
+      <div class="karte-aktionen">
+        <a href="${link.url}" target="_blank" rel="noopener" class="btn-karte btn-oeffnen">Öffnen</a>
+        <button type="button" class="btn-karte btn-bearbeiten" data-aktion="bearbeiten" data-index="${echterIndex}">Bearbeiten</button>
+        <button type="button" class="btn-karte btn-loeschen" data-aktion="loeschen" data-index="${echterIndex}">Löschen</button>
+      </div>
+    `;
+  }
 
   karte.innerHTML = `
     <img src="${bildQuelle}" class="${bildKlasse}" alt="" onerror="this.src='${STANDARD_BILD}'; this.classList.remove('ist-logo');">
@@ -81,11 +90,7 @@ function erstelleKartenElement(link, echterIndex) {
 // ==========================================================================
 // 3. INITIALISIERUNG NACH DEM LADEN DER LINKS.JSON
 // ==========================================================================
-// NEU START: App erst starten, nachdem links.json beim Erstaufruf eingelesen wurde
 async function starteApp() {
-  await ergaenzeLinksAusJson();
-// NEU ENDE
-
   // ------------------------------------------------------------------------
   // A) ÖFFENTLICHE BIBLIOTHEK (bibliothek.html)
   // ------------------------------------------------------------------------
@@ -607,9 +612,117 @@ async function starteApp() {
 
     aktualisiereLoginAnsicht();
   }
+  // ------------------------------------------------------------------------
+  // START: E) STATISCHE LINKS AUS LINKS.JSON (static_links.html)
+  // ------------------------------------------------------------------------
+  const staticListe = document.querySelector("#static-link-liste");
 
-// NEU START: Ende von starteApp() und Aufruf
+  if (staticListe) {
+    const staticSuchFeld = document.querySelector("#static-such-feld");
+    const staticSucheLeeren = document.querySelector("#static-suche-leeren");
+    const staticKatContainer = document.querySelector("#static-kategorie-filter");
+    const staticSortierGruppe = document.querySelector("#static-sortier-gruppe");
+
+    let statischeLinks = await ladeStatischeLinks();
+    let aktiveStaticKategorie = "Alle";
+    let aktiveStaticSortierung = "neueste";
+
+    function aktualisiereStaticKategorien() {
+      if (!staticKatContainer) return;
+
+      const oeffentlicheStaticLinks = statischeLinks.filter((link) => !link.versteckt);
+      const kategorienSet = new Set(["Alle"]);
+      oeffentlicheStaticLinks.forEach((link) => {
+        kategorienSet.add(link.kategorie ? link.kategorie.trim() : "Ohne Kategorie");
+      });
+
+      if (!kategorienSet.has(aktiveStaticKategorie)) aktiveStaticKategorie = "Alle";
+
+      staticKatContainer.innerHTML = "";
+      kategorienSet.forEach((kategorie) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn ${kategorie === aktiveStaticKategorie ? "aktiv" : ""}`;
+        btn.textContent = kategorie;
+        btn.dataset.kategorie = kategorie;
+        staticKatContainer.appendChild(btn);
+      });
+    }
+
+    function zeigeStatischeLinks() {
+      staticListe.innerHTML = "";
+      const suchbegriff = staticSuchFeld ? staticSuchFeld.value.trim().toLowerCase() : "";
+
+      const gefilterteLinks = statischeLinks.filter((link) => {
+        if (link.versteckt) return false;
+
+        const linkKategorie = link.kategorie ? link.kategorie.trim() : "Ohne Kategorie";
+        const passtKategorie = aktiveStaticKategorie === "Alle" || linkKategorie === aktiveStaticKategorie;
+        const passtSuche =
+          !suchbegriff ||
+          (link.titel && link.titel.toLowerCase().includes(suchbegriff)) ||
+          (link.beschreibung && link.beschreibung.toLowerCase().includes(suchbegriff)) ||
+          (link.url && link.url.toLowerCase().includes(suchbegriff)) ||
+          linkKategorie.toLowerCase().includes(suchbegriff);
+
+        return passtKategorie && passtSuche;
+      });
+
+      if (gefilterteLinks.length === 0) {
+        staticListe.innerHTML = `<p class="keine-treffer">Keine passenden Links gefunden.</p>`;
+        return;
+      }
+
+      const sortierteLinks = sortiereLinks(gefilterteLinks, aktiveStaticSortierung);
+      sortierteLinks.forEach((link) => {
+        staticListe.appendChild(erstelleKartenElement(link, -1, true));
+      });
+    }
+
+    if (staticSuchFeld) {
+      staticSuchFeld.addEventListener("input", () => {
+        if (staticSucheLeeren) staticSucheLeeren.classList.toggle("sichtbar", staticSuchFeld.value.length > 0);
+        zeigeStatischeLinks();
+      });
+    }
+
+    if (staticSucheLeeren && staticSuchFeld) {
+      staticSucheLeeren.addEventListener("click", () => {
+        staticSuchFeld.value = "";
+        staticSucheLeeren.classList.remove("sichtbar");
+        staticSuchFeld.focus();
+        zeigeStatischeLinks();
+      });
+    }
+
+    if (staticKatContainer) {
+      staticKatContainer.addEventListener("click", (event) => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+        aktiveStaticKategorie = btn.dataset.kategorie;
+        aktualisiereStaticKategorien();
+        zeigeStatischeLinks();
+      });
+    }
+
+    if (staticSortierGruppe) {
+      staticSortierGruppe.addEventListener("click", (event) => {
+        const btn = event.target.closest(".sortier-btn");
+        if (!btn) return;
+
+        aktiveStaticSortierung = btn.dataset.sort;
+        staticSortierGruppe.querySelectorAll(".sortier-btn").forEach((b) => {
+          b.classList.toggle("aktiv", b === btn);
+        });
+        zeigeStatischeLinks();
+      });
+    }
+
+    aktualisiereStaticKategorien();
+    zeigeStatischeLinks();
+  }
+  // ENDE
+
 }
 
 starteApp();
-// NEU ENDE
